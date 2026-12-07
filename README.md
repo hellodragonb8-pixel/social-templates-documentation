@@ -69,7 +69,13 @@ await saveAsset({ template: 'documentation-1920x1080', header: 'Tree View API', 
 ```
 `layout.header` reports the size, line count and position that were used.
 
+### From GitHub (no local setup)
 
+Go to **Actions → Render social image → Run workflow**. Choose the template,
+then fill in the description and tag (Documentation) or the version number (New
+Release). When the run finishes, download the PNG from the run's **Artifacts**.
+
+AI agents working in this repo follow [AGENTS.md](AGENTS.md).
 
 ## Assets
 

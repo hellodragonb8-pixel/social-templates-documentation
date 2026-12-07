@@ -1,0 +1,85 @@
+name: Render social image
+
+on:
+  workflow_dispatch:
+    inputs:
+      template:
+        description: Template
+        type: choice
+        options:
+          - Documentation
+          - New Release
+        default: Documentation
+      description:
+        description: 'Documentation only: text under "VS Code" (use \n to force a line break)'
+        type: string
+        required: false
+      tag:
+        description: 'Documentation only: tag'
+        type: choice
+        options:
+          - api-reference
+          - documentation
+        default: api-reference
+      version:
+        description: 'New Release only: version number, e.g. 1.147'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Render
+        env:
+          TEMPLATE: ${{ inputs.template }}
+          DESCRIPTION: ${{ inputs.description }}
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$TEMPLATE" = "New Release" ]; then
+            VERSION="$(echo "$VERSION" | xargs)"
+            if ! [[ "$VERSION" =~ ^[vV]?[0-9]+(\.[0-9]+)*$ ]]; then
+              echo "::error::Enter a version number like 1.147 for the New Release template."
+              exit 1
+            fi
+            npm run --silent release -- "$VERSION" | tee render.log
+          else
+            if [ -z "${DESCRIPTION//[[:space:]]/}" ]; then
+              echo "::error::Enter a description for the Documentation template."
+              exit 1
+            fi
+            # The CLI would read a leading "-" as an option.
+            if [[ "$DESCRIPTION" == -* ]]; then
+              echo "::error::The description can't start with \"-\"."
+              exit 1
+            fi
+            npm run --silent render -- --tag "$TAG" "$DESCRIPTION" | tee render.log
+          fi
+          {
+            echo "### Rendered"
+            echo '```'
+            cat render.log
+            echo '```'
+            echo "Download the image from **Artifacts** below."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: social-image
+          path: output/**/*.png
+          if-no-files-found: error
