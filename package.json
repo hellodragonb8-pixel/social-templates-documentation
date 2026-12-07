@@ -1,0 +1,19 @@
+{
+  "name": "social-templates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Render social media images from fixed template rules plus one line of copy.",
+  "main": "src/render.js",
+  "scripts": {
+    "render": "node src/cli.js",
+    "debug": "node src/cli.js --debug",
+    "release": "node src/cli.js --template new-release-1920x1080",
+    "batch": "node src/cli.js --batch headers.example.json"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "sharp": "^0.35.4"
+  }
+}

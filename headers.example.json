@@ -1,0 +1,7 @@
+[
+  "Tree View API",
+  { "header": "Tree View API", "tag": "documentation" },
+  "Commands, Menus and Keybindings",
+  "Building Extensions with esbuild for Faster Startup and Smaller Packages",
+  { "header": "Webview API\nSecurity", "name": "webview-forced-break" }
+]
