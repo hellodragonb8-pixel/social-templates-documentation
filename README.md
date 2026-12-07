@@ -1,15 +1,11 @@
 # Social templates
 
-Renders social media images from fixed template rules plus one line of copy.
-"VS Code" is always the first line; you pass only what goes under it. Everything
-else (background, margins, tag, logo, type rules) comes from the template.
-
 Templates:
 
 | Template | You pass | Example |
 |----------|----------|---------|
-| `documentation-1920x1080` (default) | the description, and optionally the tag | `"Tree View API"`, with tag `api-reference` (default) or `documentation` |
-| `new-release-1920x1080` | the version number | `"1.147"`, `"v1.147"` or `"V1.147"` all give **V1.147** |
+| `documentation-1920x1080` (default) | the description, and the tag | tag `api-reference` or `documentation` |
+| `new-release-1920x1080` | the version number | `"1.147" |
 
 Built with Node.js and [sharp](https://sharp.pixelplumbing.com/). It runs in a
 terminal, with no browser.
@@ -80,7 +76,6 @@ await saveAsset({ template: 'documentation-1920x1080', header: 'Tree View API', 
 
 Rules shared by every template live in `templates/_shared-1920x1080.js`, so a
 change there applies to both. Each template file lists only what's different.
-Units follow Figma: px for sizes and line height, % for letter spacing.
 
 Shared:
 
@@ -101,32 +96,6 @@ Per template:
 | Tag            | API REFERENCE (default) or DOCUMENTATION, chosen per image; 382px wide, #D5DFED | NEW RELEASE (fixed), 330px wide, #FFFFFF |
 | Second line    | the description | "V" + version number |
 
-### How the header fits
-
-The header sits in an invisible container that never changes size. Its top is
-the top margin, where the capitals of the first line sit. Its bottom is the
-baseline of line 3 at 190px (y = 639). It spans the full width between the
-margins.
-
-- **The first line always sits on the top margin**, so the margin looks the same
-  on every image.
-- **Fits in 3 lines at 190px:** set at 190px. New Release headers (VS Code +
-  version) are always 2 lines at 190px.
-- **Longer:** set at the largest whole-pixel size at which the last baseline stays
-  on or above y = 639, keeping the text's natural line breaks. Most long headers
-  fill the container (4 lines at 134px, 5 lines at 103px). Some rewrap into fewer
-  lines as they shrink and leave space below; that is expected.
-- **Doesn't fit even at 100px** (`minSize`): the render fails with a message
-  asking for shorter copy. In a batch, the other images still render and the
-  command exits with an error code.
-
-### Positioning conventions
-
-Text is placed by its cap height and baseline, not by a text box, so it doesn't
-shift with the letters used. The tag text is centred between its cap height and
-baseline. The tag stroke is drawn inside the box, so the box's outer size is
-exactly its set size (382 × 70 for Documentation, 330 × 70 for New Release).
-
 ## Assets
 
 | File | Notes |
@@ -139,19 +108,6 @@ exactly its set size (382 × 70 for Documentation, 330 × 70 for New Release).
 The template's `family` must be the font's exact family name. If it doesn't
 match the file, the renderer stops with an error instead of quietly using a
 system font.
-
-## Adding a template or size
-
-- **Another tag option:** add it to `variants` in the template's `tag` rules. A
-  label longer than 13 characters needs its own width, for example
-  `{ text: 'GETTING STARTED', width: 435 }`.
-- **Another 1920 × 1080 template:** copy `new-release-1920x1080.js`, change the
-  name, background, logo and tag, and add its assets under `assets/<name>/`.
-  It picks up the shared rules automatically.
-- **Another size:** copy `_shared-1920x1080.js` (for example to
-  `_shared-1080x1080.js`), change the values, and point the new templates at it.
-
-Render with `--template <file name without .js>`.
 
 ## Project layout
 
