@@ -1,7 +1,6 @@
 # Generating social images
 
-This repo renders 1920×1080 PNG social images. Never edit templates, assets, or
-layout values. Only pass the inputs below.
+This repo renders 1920×1080 PNG social images. Enter inputs below.
 
 ## Inputs to ask the developer for
 
@@ -10,7 +9,6 @@ layout values. Only pass the inputs below.
   `api-reference` (default) or `documentation`.
 - **New Release**: the version number only (e.g. `1.147`).
 
-Do not ask for anything else. If an input is missing, ask for it rather than guessing.
 
 ## Steps
 
@@ -29,14 +27,6 @@ Do not ask for anything else. If an input is missing, ask for it rather than gue
      e.g. `tree-view-api.png`
    - New Release → `output/new-release-1920x1080/v<version>.png` with dots
      replaced by hyphens, e.g. `v1-147.png`
-
-## Errors
-
-- "shorter copy" error: the description is too long. Ask the developer for a
-  shorter one; do not shorten it yourself.
-- Unknown tag error: ask the developer to choose `api-reference` or
-  `documentation`.
-- Don't use `--debug` for final images. It draws layout guides on top.
 
 ## Without a local setup
 
